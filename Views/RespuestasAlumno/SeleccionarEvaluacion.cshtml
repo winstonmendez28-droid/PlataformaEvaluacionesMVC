@@ -1,0 +1,41 @@
+﻿@{
+    ViewBag.Title = "Seleccionar Evaluación";
+}
+
+<h2 class="text-center">Resultados de Evaluaciones</h2>
+
+<div class="alert alert-info text-center">
+    Seleccione una evaluación para ver los resultados enviados por los alumnos.
+</div>
+
+<table class="table table-bordered mt-4">
+    <thead class="thead-dark">
+        <tr>
+            <th>Evaluación</th>
+            <th>Materia</th>
+            <th>Acción</th>
+        </tr>
+    </thead>
+
+    <tbody>
+        @foreach (var e in ViewBag.Evaluaciones)
+        {
+            <tr>
+                <td>@e.Nombre</td>
+                <td>@e.Categoria</td>
+                <td>
+                    <a href="@Url.Action("Resultados", "RespuestasAlumno", new { id = e.IdEvaluacion })"
+                       class="btn btn-primary btn-sm">
+                        Ver Resultados
+                    </a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+<div class="text-center mt-4">
+    <a href="@Url.Action("Dashboard", "Home")" class="btn btn-secondary btn-lg">
+        Volver al Dashboard
+    </a>
+</div>

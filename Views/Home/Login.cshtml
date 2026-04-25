@@ -1,0 +1,57 @@
+﻿@model PlataformaEvaluacionesMVC.Models.LoginViewModel
+
+
+
+<link href="~/Content/Site.css" rel="stylesheet" />
+
+@{
+    ViewBag.Title = "Inicio de Sesión";
+}
+
+<h2>Inicio de Sesión</h2>
+
+@if (TempData["LoginMessage"] != null)
+{
+    <p style="color:red">@TempData["LoginMessage"]</p>
+}
+
+@using (Html.BeginForm("Login", "Home", FormMethod.Post))
+{
+    @Html.AntiForgeryToken()
+
+    @Html.ValidationSummary(false, "", new { @class = "text-danger" })
+
+<div>
+    @Html.LabelFor(m => m.Usuario)
+    @Html.TextBoxFor(m => m.Usuario, new { @class = "form-control" })
+    @Html.ValidationMessageFor(m => m.Usuario, "", new { @class = "text-danger" })
+</div>
+
+    <div>
+        @Html.LabelFor(m => m.Edad)
+        @Html.TextBoxFor(m => m.Edad, new { @class = "form-control", type = "number" })
+        @Html.ValidationMessageFor(m => m.Edad, "", new { @class = "text-danger" })
+    </div>
+
+    <div>
+        @Html.LabelFor(m => m.Correo)
+        @Html.TextBoxFor(m => m.Correo, new { @class = "form-control", type = "email" })
+        @Html.ValidationMessageFor(m => m.Correo, "", new { @class = "text-danger" })
+    </div>
+
+    <div>
+        @Html.LabelFor(m => m.Rol)
+        @Html.DropDownListFor(m => m.Rol,
+                                     new SelectList(new[]
+                                     {
+                new { Value = "", Text = "Seleccione" },
+                new { Value = "Alumno", Text = "Alumno" },
+                new { Value = "Docente", Text = "Docente" }
+                                                                             }, "Value", "Text"),
+                                     new { @class = "form-control" })
+        @Html.ValidationMessageFor(m => m.Rol, "", new { @class = "text-danger" })
+    </div>
+
+    <br />
+    <button type="submit" class="btn btn-primary">Ingresar</button>
+}

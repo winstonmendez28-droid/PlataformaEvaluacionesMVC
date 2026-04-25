@@ -1,0 +1,41 @@
+﻿@{
+    ViewBag.Title = "Inicio";
+}
+
+<style>
+    .hero-index {
+        min-height: calc(100vh - 220px);
+        background-image: url('/Content/fondo.jpg');
+        background-size: cover;
+        background-position: center;
+        background-repeat: no-repeat;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 40px 20px;
+    }
+
+    .contenido {
+        text-align: center;
+        background-color: rgba(0, 0, 0, 0.6);
+        color: white;
+        padding: 30px;
+        border-radius: 10px;
+        display: inline-block;
+    }
+</style>
+
+<div class="hero-index">
+    <div class="contenido">
+        <h1>Proyecto de Ciclo</h1>
+        <h3>Programación II</h3>
+
+        <p>Plataforma de Evaluaciones Online</p>
+
+        <br />
+
+        <a href="@Url.Action("Login", "Home")" class="btn btn-primary">
+            Iniciar Sesión
+        </a>
+    </div>
+</div>

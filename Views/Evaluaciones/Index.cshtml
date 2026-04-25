@@ -1,0 +1,278 @@
+﻿@model PlataformaEvaluacionesMVC.Models.Evaluacion
+@using PlataformaEvaluacionesMVC.Models
+
+@{
+    ViewBag.Title = "Crear Evaluación";
+
+    var categorias = ViewBag.Categorias as List<string> ?? new List<string>();
+    var evaluaciones = ViewBag.Evaluaciones as List<Evaluacion> ?? new List<Evaluacion>();
+
+    bool bloqueado = Model != null && Model.IdEvaluacion > 0;
+}
+
+<div class="container mt-4">
+
+    <!--CARD 1: CREAR EVALUACIÓN -->
+    <div class="card mb-4">
+        <div class="card-header bg-primary text-white">
+            <h4 class="mb-0">Crear Evaluación</h4>
+        </div>
+        <div class="card-body">
+
+            @using (Html.BeginForm("Index", "Evaluaciones", FormMethod.Post))
+            {
+                <div class="form-group mb-3">
+                    <label>Nombre de la Evaluación</label>
+
+                    @if (bloqueado)
+                    {
+                        @Html.TextBoxFor(m => m.Nombre, new
+                        {
+                            @class = "form-control",
+                            placeholder = "Ej: Examen 01 Programación II",
+                            disabled = "disabled"
+                        })
+                    }
+                    else
+                    {
+                        @Html.TextBoxFor(m => m.Nombre, new
+                        {
+                            @class = "form-control",
+                            placeholder = "Ej: Examen 01 Programación II"
+                        })
+                    }
+
+                    @Html.ValidationMessageFor(m => m.Nombre, "", new { @class = "text-danger" })
+                </div>
+
+                <div class="form-group mb-3">
+                    <label>Categoría</label>
+
+                    @if (bloqueado)
+                    {
+                        @Html.DropDownListFor(
+                            m => m.Categoria,
+                            new SelectList(categorias),
+                            "-- Seleccione una categoría --",
+                            new
+                            {
+                                @class = "form-control",
+                                disabled = "disabled"
+                            }
+                        )
+                    }
+                    else
+                    {
+                        @Html.DropDownListFor(
+                            m => m.Categoria,
+                            new SelectList(categorias),
+                            "-- Seleccione una categoría --",
+                            new
+                            {
+                                @class = "form-control"
+                            }
+                        )
+                    }
+
+                    @Html.ValidationMessageFor(m => m.Categoria, "", new { @class = "text-danger" })
+                </div>
+
+                if (bloqueado)
+                {
+                    <button type="submit" class="btn btn-primary" disabled="disabled">
+                        Guardar Evaluación
+                    </button>
+                }
+                else
+                {
+                    <button type="submit" class="btn btn-primary">
+                        Guardar Evaluación
+                    </button>
+                }
+            }
+        </div>
+    </div>
+
+    <!--  CARD 2: AGREGAR PREGUNTAS  -->
+    @if (Model != null && Model.IdEvaluacion > 0)
+    {
+        <div class="card mb-4">
+            <div class="card-header bg-success text-white">
+                <h4 class="mb-0">Agregar Preguntas a: @Model.Nombre</h4>
+            </div>
+            <div class="card-body">
+
+                @using (Html.BeginForm("Crear", "Preguntas", FormMethod.Post))
+                {
+                    @Html.Hidden("IdEvaluacion", Model.IdEvaluacion)
+
+                    <div class="form-group mb-3">
+                        <label>Enunciado</label>
+                        <input type="text" name="Enunciado" class="form-control" placeholder="Escriba la pregunta" required />
+                    </div>
+
+                    <div class="form-group mb-3">
+                        <label>Puntaje</label>
+                        <input type="number" name="Puntaje" class="form-control" min="1" max="100" required />
+                    </div>
+
+                    <button type="submit" class="btn btn-success">Guardar Pregunta</button>
+                }
+
+                <hr />
+
+                <h5>Preguntas Registradas</h5>
+
+                <table class="table table-striped table-bordered mt-3">
+                    <thead class="table-dark">
+                        <tr>
+                            <th>ID</th>
+                            <th>Enunciado</th>
+                            <th>Puntaje</th>
+                            <th>Acciones</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @if (Model.Preguntas != null && Model.Preguntas.Any())
+                        {
+                            foreach (var p in Model.Preguntas)
+                            {
+                                <tr>
+                                    <td>@p.IdPregunta</td>
+                                    <td>@p.Enunciado</td>
+                                    <td>@p.Puntaje</td>
+                                    <td>
+                                        <a href="@Url.Action("Editar", "Preguntas", new { id = p.IdPregunta })"
+                                           class="btn btn-primary btn-sm">
+                                            Editar
+                                        </a>
+
+                                        <a href="@Url.Action("Eliminar", "Preguntas", new { id = p.IdPregunta })"
+                                           class="btn btn-danger btn-sm"
+                                           onclick="return confirm('¿Eliminar esta pregunta?');">
+                                            Eliminar
+                                        </a>
+                                    </td>
+                                </tr>
+                            }
+                        }
+                        else
+                        {
+                            <tr>
+                                <td colspan="4" class="text-center">No hay preguntas registradas.</td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+
+                <button type="button"
+                        class="btn btn-secondary mt-3"
+                        onclick="window.location.href='@Url.Action("Index", "Evaluaciones", new { id = 0 })'">
+                    Finalizar
+                </button>
+            </div>
+        </div>
+    }
+
+    <!-- CARD 3: EVALUACIONES EXISTENTES -->
+    <div class="card mb-4">
+        <div class="card-header bg-warning">
+            <h4 class="mb-0">Evaluaciones Existentes</h4>
+        </div>
+        <div class="card-body">
+
+            <form method="get" action="@Url.Action("Index", "Evaluaciones")">
+                <div class="form-group mb-3">
+                    <label>Seleccione una Evaluación</label>
+
+                    @if (bloqueado)
+                    {
+                        <select name="id" class="form-control" disabled="disabled">
+                            <option value="">-- Seleccione una evaluación --</option>
+                            @foreach (var e in evaluaciones)
+                            {
+                                <option value="@e.IdEvaluacion"
+                                        @(Model != null && Model.IdEvaluacion == e.IdEvaluacion ? "selected" : "")>
+                                    @e.Nombre
+                                </option>
+
+                            }
+                        </select>
+                    }
+                    else
+                    {
+                <select name="id" class="form-control">
+                    <option value="">-- Seleccione una evaluación --</option>
+                    @foreach (var e in evaluaciones)
+                    {
+                        <option value="@e.IdEvaluacion"
+                                @(Model != null && Model.IdEvaluacion == e.IdEvaluacion ? "selected" : "")>
+                            @e.Nombre
+                        </option>
+                    }
+                </select>
+                    }
+                </div>
+
+                @if (bloqueado)
+                {
+                    <button type="submit" class="btn btn-warning" disabled="disabled">
+                        Editar Evaluación
+                    </button>
+                }
+                else
+                {
+                    <button type="submit" class="btn btn-warning">
+                        Editar Evaluación
+                    </button>
+                }
+            </form>
+        </div>
+    </div>
+</div>
+<!-- CARD 4: LISTADO DE EVALUACIONES -->
+<div class="card mb-4">
+    <div class="card-header bg-danger text-white">
+        <h4 class="mb-0">Listado de Evaluaciones</h4>
+    </div>
+    <div class="card-body">
+
+        <table class="table table-bordered table-striped">
+            <thead class="table-dark">
+                <tr>
+                    <th>ID</th>
+                    <th>Nombre</th>
+                    <th>Categoría</th>
+                    <th>Acciones</th>
+                </tr>
+            </thead>
+            <tbody>
+                @if (evaluaciones.Any())
+                {
+                    foreach (var e in evaluaciones)
+                    {
+                        <tr>
+                            <td>@e.IdEvaluacion</td>
+                            <td>@e.Nombre</td>
+                            <td>@e.Categoria</td>
+                            <td>
+                                <a href="@Url.Action("Delete", "Evaluaciones", new { id = e.IdEvaluacion })"
+                                   class="btn btn-danger btn-sm"
+                                   onclick="return confirm('¿Eliminar esta evaluación?');">
+                                    Eliminar
+                                </a>
+                            </td>
+                        </tr>
+                    }
+                }
+                else
+                {
+                    <tr>
+                        <td colspan="4" class="text-center">No hay evaluaciones registradas.</td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+
+    </div>
+</div>

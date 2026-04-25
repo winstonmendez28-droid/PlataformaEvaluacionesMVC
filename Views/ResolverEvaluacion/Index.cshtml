@@ -1,0 +1,76 @@
+﻿@model PlataformaEvaluacionesMVC.Models.ResolverEvaluacionVM
+
+@{
+    ViewBag.Title = "Resolver Evaluación";
+    var evaluaciones = ViewBag.Evaluaciones as List<PlataformaEvaluacionesMVC.Models.Evaluacion>;
+}
+
+<h2 class="mb-4">Resolver Evaluación</h2>
+
+@if (TempData["msg"] != null)
+{
+    <div class="alert alert-info">
+        @TempData["msg"]
+    </div>
+}
+
+<p>Seleccione una evaluación para comenzar.</p>
+
+@using (Html.BeginForm("Index", "ResolverEvaluacion", FormMethod.Get))
+{
+    <div class="form-group mb-3">
+        <select name="id" class="form-control" style="max-width:350px;">
+            <option value="">Seleccione...</option>
+            @if (evaluaciones != null)
+            {
+                foreach (var e in evaluaciones)
+                {
+                    <option value="@e.IdEvaluacion" @(Model.IdEvaluacion == e.IdEvaluacion ? "selected" : "")>
+                        @e.Nombre
+                    </option>
+                }
+            }
+        </select>
+    </div>
+
+    <button type="submit" class="btn btn-primary">Iniciar Evaluación</button>
+}
+
+@if (Model.Preguntas != null && Model.Preguntas.Count > 0)
+{
+    <hr />
+
+    <h3>@Model.NombreEvaluacion</h3>
+    <p><strong>Materia:</strong> @Model.Categoria</p>
+
+    using (Html.BeginForm("Enviar", "ResolverEvaluacion", FormMethod.Post))
+    {
+        @Html.AntiForgeryToken()
+        @Html.HiddenFor(m => m.IdEvaluacion)
+
+        <table class="table table-bordered">
+            <thead>
+                <tr>
+                    <th style="width:40%;">Pregunta</th>
+                    <th>Respuesta</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var p in Model.Preguntas)
+                {
+                    <tr>
+                        <td>@p.Enunciado</td>
+                        <td>
+                            <input type="text"
+                                   name="Respuestas[@p.IdPregunta]"
+                                   class="form-control"
+                                   autocomplete="off" />
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+
+        <button type="submit" class="btn btn-success">Enviar Respuestas</button>
+    }
+}

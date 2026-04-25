@@ -1,0 +1,37 @@
+﻿@model PlataformaEvaluacionesMVC.Models.Pregunta
+
+<div class="container mt-4">
+
+    <div class="card">
+        <div class="card-header bg-primary text-white">
+            <h4 class="mb-0">Editar Pregunta</h4>
+        </div>
+
+        <div class="card-body">
+
+            @using (Html.BeginForm("Editar", "Preguntas", FormMethod.Post))
+            {
+                @Html.HiddenFor(m => m.IdPregunta)
+                @Html.HiddenFor(m => m.IdEvaluacion)
+
+                <div class="form-group mb-3">
+                    <label>Enunciado</label>
+                    @Html.TextBoxFor(m => m.Enunciado, new { @class = "form-control" })
+                </div>
+
+                <div class="form-group mb-3">
+                    <label>Puntaje</label>
+                    @Html.TextBoxFor(m => m.Puntaje, new { @class = "form-control", type = "number", min = "1", max = "100" })
+                </div>
+
+                <button type="submit" class="btn btn-success">Actualizar</button>
+
+                <a href="@Url.Action("Index", "Evaluaciones", new { id = Model.IdEvaluacion })"
+                   class="btn btn-secondary ms-2">
+                    Cancelar
+                </a>
+            }
+        </div>
+    </div>
+
+</div>

@@ -1,0 +1,51 @@
+﻿@model PlataformaEvaluacionesMVC.Models.Evaluacion
+
+@{
+    ViewBag.Title = "Eliminar Evaluación";
+}
+
+<h2>Eliminar Evaluación</h2>
+
+<h3>¿Estas seguro que desea eliminar esta evaluación?</h3>
+<div>
+    <h4>Evaluacion</h4>
+    <hr />
+    <dl class="dl-horizontal">
+        <dt>
+            @Html.DisplayNameFor(model => model.Nombre)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.Nombre)
+        </dd>
+
+        <dt>
+            @Html.DisplayNameFor(model => model.Categoria)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.Categoria)
+        </dd>
+
+        <dt>
+            @Html.DisplayNameFor(model => model.FechaCreacion)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.FechaCreacion)
+        </dd>
+
+    </dl>
+
+    @using (Html.BeginForm())
+    {
+        @Html.AntiForgeryToken()
+        <button type="submit" class="btn btn-danger">
+            Eliminar
+        </button>
+
+        <a href="@Url.Action("Index")" class="btn btn-secondary">
+            Volver
+        </a>
+     }
+</div>

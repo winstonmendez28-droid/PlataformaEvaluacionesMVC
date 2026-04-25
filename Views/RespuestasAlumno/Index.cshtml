@@ -1,0 +1,28 @@
+﻿@model IEnumerable<PlataformaEvaluacionesMVC.Models.RespuestaAlumno>
+
+@{
+    ViewBag.Title = "Historial de Resultados";
+}
+
+<h2>Historial de Resultados</h2>
+
+<table class="table table-bordered table-striped">
+    <thead>
+        <tr>
+            <th>Pregunta</th>
+            <th>Respuesta</th>
+            <th>Fecha</th>
+        </tr>
+    </thead>
+
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@(item.Pregunta != null ? item.Pregunta.Enunciado : "Pregunta no encontrada")</td>
+                <td>@item.Respuesta</td>
+                <td>@item.Fecha.ToString("dd/MM/yyyy HH:mm")</td>
+            </tr>
+        }
+    </tbody>
+</table>

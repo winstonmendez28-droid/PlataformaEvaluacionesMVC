@@ -1,0 +1,104 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8"/>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>@ViewBag.Title - Mi aplicación ASP.NET</title>
+    @Styles.Render("~/Content/css")
+    @Scripts.Render("~/bundles/modernizr")
+</head>
+<body class="d-flex flex-column min-vh-100">
+    <nav class="navbar navbar-expand-sm navbar-toggleable-sm navbar-dark bg-dark">
+        <div class="container">
+            @Html.ActionLink("Plataforma de Evaluaciones Online", "Index", "Home", new { area = "" }, new { @class = "navbar-brand" })
+            <button type="button" class="navbar-toggler" data-bs-toggle="collapse" data-bs-target=".navbar-collapse" title="Alternar navegación" aria-controls="navbarSupportedContent"
+                    aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse d-sm-inline-flex justify-content-between">
+
+                @{
+                    var action = ViewContext.RouteData.Values["action"] as string;
+                    var controller = ViewContext.RouteData.Values["controller"] as string;
+                }
+                @if (Session["Usuario"] != null)
+                {
+                    <ul class="navbar-nav flex-grow-1">
+                        <li class="nav-item">
+                            @Html.ActionLink(
+                                "Dashboard",
+                                "Dashboard",
+                                "Home",
+                                null,
+                                new { @class = "nav-link" + (action == "Dashboard" ? " active" : "") }
+                            )
+                        </li>
+
+                        <li class="nav-item">
+                            @Html.ActionLink(
+                                "Crear Evaluación",
+                                "Index",
+                                "Evaluaciones",
+                                null,
+                                new { @class = "nav-link" + (controller == "Evaluaciones" ? " active" : "") }
+                            )
+                        </li>
+
+                        <li class="nav-item">
+                            @Html.ActionLink(
+                                "Resolver Evaluación",
+                                "Index",
+                                "ResolverEvaluacion",
+                                null,
+                                new { @class = "nav-link" + (controller == "ResolverEvaluacion" ? " active" : "") }
+                            )
+                        </li>
+
+                        <li class="nav-item">
+                            @Html.ActionLink(
+                                "Historial de Resultados",
+                                "Index",
+                                "RespuestasAlumno",
+                                null,
+                                new { @class = "nav-link" + (controller == "RespuestasAlumno" ? " active" : "") }
+                            )
+                        </li>
+
+                        <li class="nav-item">
+                            @Html.ActionLink(
+                                "Perfil del Usuario",
+                                "Perfil",
+                                "Home",
+                                null,
+                                new { @class = "nav-link" + (action == "Perfil" ? " active" : "") }
+                            )
+                        </li>
+
+                        <li class="nav-item">
+                            @Html.ActionLink(
+                                "Cerrar Sesión",
+                                "Logout",
+                                "Home",
+                                null,
+                                new { @class = "nav-link" }
+                            )
+                        </li>
+                    </ul>
+                }
+            </div>
+        </div>
+    </nav>
+    <div class="container body-content flex-grow-1">
+        @RenderBody()
+        <hr />
+        <footer class="mt-auto bg-light py-2">        
+            <p>&copy; @DateTime.Now.Year - UTEC Programación II. Todos los derechos reservados.</p>
+        </footer>
+    </div>
+
+    @Scripts.Render("~/bundles/jquery")
+    @Scripts.Render("~/bundles/bootstrap")
+    @RenderSection("scripts", required: false)
+</body>
+</html>

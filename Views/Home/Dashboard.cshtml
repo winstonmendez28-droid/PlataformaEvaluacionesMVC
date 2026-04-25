@@ -1,0 +1,31 @@
+﻿@{
+    ViewBag.Title = "Dashboard";
+}
+
+<h2>Dashboard</h2>
+
+<div class="alert alert-success">
+    Bienvenido al sistema de evaluaciones en línea
+</div>
+
+<div class="text-center">
+
+    @if (Session["Rol"] != null && Session["Rol"].ToString() == "Docente")
+    {
+        <a href="@Url.Action("Index", "Evaluaciones")" class="btn btn-primary btn-lg m-2">
+            Crear Evaluación
+        </a>
+    }
+
+    <a href="@Url.Action("Index", "ResolverEvaluacion")" class="btn btn-success btn-lg m-2">
+        Resolver Evaluación
+    </a>
+
+    @if (Session["Rol"] != null && Session["Rol"].ToString() == "Docente")
+    {
+        <a href="@Url.Action("SeleccionarEvaluacion", "RespuestasAlumno")" class="btn btn-warning btn-lg m-2">
+            Ver Resultados
+        </a>
+    }
+    <h3 class="mt-4">@Session["Usuario"]</h3>
+</div>

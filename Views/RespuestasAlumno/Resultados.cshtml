@@ -1,0 +1,58 @@
+﻿@model IEnumerable<PlataformaEvaluacionesMVC.Models.RespuestaAlumno>
+
+@{
+    ViewBag.Title = "Resultados";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+
+    var evaluacion = ViewBag.Evaluacion;
+
+    var respuestas = Model != null ? Model.ToList() : new List<PlataformaEvaluacionesMVC.Models.RespuestaAlumno>();
+
+}
+
+<div class="container mt-4">
+    <h2 class="mb-4">
+        Resultados de @(evaluacion != null ? evaluacion.Nombre : "la evaluación")
+    </h2>
+
+    @if (respuestas.Count > 0)
+    {
+        <div class="card shadow-sm">
+            <div class="card-header bg-primary text-white">
+                Respuestas registradas
+            </div>
+
+            <div class="card-body">
+                <table class="table table-bordered table-striped table-hover align-middle">
+                    <thead class="table-dark">
+                        <tr>
+                            <th style="width: 45%;">Pregunta</th>
+                            <th style="width: 25%;">Respuesta</th>
+                            <th style="width: 30%;">Fecha</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var r in respuestas)
+                        {
+                            <tr>
+                                <td>@(r.Pregunta != null ? r.Pregunta.Enunciado : "Pregunta no encontrada")</td>
+                                <td>@r.Respuesta</td>
+                                <td>@r.Fecha.ToString("dd/MM/yyyy HH:mm")</td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    }
+    else
+    {
+        <div class="alert alert-warning">
+            No hay respuestas registradas para esta evaluación.
+        </div>
+    }
+
+    <div class="mt-3">
+        @Html.ActionLink("Volver", "SeleccionarEvaluacion", "RespuestasAlumno", null, new { @class = "btn btn-secondary" })
+    </div>
+</div>
