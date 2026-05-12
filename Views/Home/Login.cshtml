@@ -39,8 +39,8 @@
         @Html.ValidationMessageFor(m => m.Correo, "", new { @class = "text-danger" })
     </div>
 
-    <div>
-        @Html.LabelFor(m => m.Rol)
+    <div>        
+        <label for="Rol">Rol de acceso (simulacion academica)</label>
         @Html.DropDownListFor(m => m.Rol,
                                      new SelectList(new[]
                                      {
