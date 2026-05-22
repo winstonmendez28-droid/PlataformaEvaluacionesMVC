@@ -202,14 +202,25 @@
                     else
                     {
                 <select name="id" class="form-control">
+
                     <option value="">-- Seleccione una evaluación --</option>
+
                     @foreach (var e in evaluaciones)
                     {
-                        <option value="@e.IdEvaluacion"
-                                @(Model != null && Model.IdEvaluacion == e.IdEvaluacion ? "selected" : "")>
-                            @e.Nombre
-                        </option>
+                        if (Model != null && Model.IdEvaluacion == e.IdEvaluacion)
+                        {
+                            <option value="@e.IdEvaluacion" selected="selected">
+                                @e.Nombre
+                            </option>
+                        }
+                        else
+                        {
+                            <option value="@e.IdEvaluacion">
+                                @e.Nombre
+                            </option>
+                        }
                     }
+
                 </select>
                     }
                 </div>
